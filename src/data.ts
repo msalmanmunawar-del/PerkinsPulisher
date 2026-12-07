@@ -20,9 +20,9 @@ export interface PromotionalPackage {
 
 export const PROMOTIONAL_PACKAGE: PromotionalPackage = {
   id: 'promo-publishing-499',
-  badge: '🔥 SPECIAL AUTHOR GRANT • 74% OFF',
-  title: 'All-Inclusive €499 Complete Publishing Package',
-  subtitle: 'Full book production with custom cover design, line editing, interior typesetting across all 3 versions (eBook, Paperback, Hardcover), and global publishing on 100+ major platforms.',
+  badge: '🎄 DECEMBER CHRISTMAS GRANT • 74% OFF',
+  title: 'Christmas €499 Complete Publishing Package',
+  subtitle: 'Holiday limited promotion through Dec 31: custom cover design, line editing, interior typesetting across all 3 versions (eBook, Paperback, Hardcover), and global publishing on 100+ major platforms.',
   originalPrice: 1899,
   promotionalPrice: 499,
   discountPercentage: 74,
@@ -61,11 +61,11 @@ export const PROMOTIONAL_PACKAGE: PromotionalPackage = {
 export const SERVICES: Service[] = [
   {
     id: 'promo-publishing-499',
-    title: '🌟 Flash Promotion: €499 All-Inclusive Package (74% OFF)',
-    description: 'Special promotional publishing package: Complete custom cover design, professional line editing, interior formatting for all three versions (eBook, paperback, hardcover), and worldwide publishing across 100+ major platforms with 100% royalties retained.',
+    title: '🎄 Christmas Promotion: €499 All-Inclusive Package (74% OFF)',
+    description: 'December holiday publishing deal: Complete custom cover design, professional line editing, interior formatting for all three versions (eBook, paperback, hardcover), and worldwide publishing across 100+ major platforms with 100% royalties retained.',
     iconName: 'Sparkles',
     benefits: [
-      'Save €1,400 with our promotional author grant (Now only €499)',
+      'Save €1,400 with our December Christmas author grant (Now only €499)',
       'Includes custom cover + professional editing + 3 formats (eBook, paper, hard)',
       'Worldwide live distribution on 100+ major platforms with 100% royalties retained'
     ],

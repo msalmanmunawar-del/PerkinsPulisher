@@ -3,7 +3,7 @@ import {
   BookOpen, Phone, Menu, X, Shield, Award, Sparkles, ChevronDown, 
   PenTool, CheckSquare, Settings, Flame, Star, BookMarked, Mic, 
   Palette, Library, Send, HelpCircle, FileText, Share2, Award as AwardIcon, Users, MapPin, ExternalLink, Globe, Calculator, Search, MessageCircle, MessageSquare,
-  BookOpenCheck, Bookmark, Crown
+  BookOpenCheck, Bookmark, Crown, Gift, Snowflake
 } from 'lucide-react';
 import { LogoConfig } from '../types';
 import PerkinsLogo from './PerkinsLogo';
@@ -166,21 +166,22 @@ export default function Header({
   return (
     <header className="w-full z-50">
       
-      {/* Promo Bar */}
-      <div className="bg-gradient-to-r from-slate-950 via-[#0f294a] to-amber-950 text-white py-2 px-4 text-xs font-semibold flex flex-wrap justify-between items-center border-b border-amber-500/20">
+      {/* December Christmas Promo Bar */}
+      <div className="bg-gradient-to-r from-[#6b141a] via-[#13422b] to-[#0b0f19] text-white py-2 px-4 text-xs font-semibold flex flex-wrap justify-between items-center border-b border-amber-400/30">
         <div 
           className="flex items-center gap-2 mx-auto sm:mx-0 cursor-pointer group" 
           onClick={onOpenConsultation}
-          title="Click to claim the €499 All-Inclusive Publishing Package"
+          title="Click to claim the December Christmas €499 Publishing Package"
         >
-          <span className="bg-gradient-to-r from-amber-400 to-amber-500 text-blue-950 text-[10px] px-2 py-0.5 rounded-full uppercase font-black tracking-wider animate-pulse shadow-sm">
-            FLASH OFFER • 74% OFF
+          <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-300 text-red-950 text-[10px] px-2.5 py-0.5 rounded-full uppercase font-black tracking-wider shadow-sm inline-flex items-center gap-1">
+            <Snowflake size={10} />
+            <span>CHRISTMAS OFFER • 74% OFF</span>
           </span>
           <span className="text-gray-100 group-hover:text-amber-300 transition-colors">
-            Complete Publishing Package: <strong className="text-amber-300">€499</strong> <span className="line-through text-gray-400 text-[11px]">€1,899</span> • Cover + Editing + 3 Formats (eBook, Paper, Hard) + 100+ Platforms!
+            December Holiday Edition: <strong className="text-amber-300">€499</strong> <span className="line-through text-gray-300/80 text-[11px]">€1,899</span> • Cover + Editing + 3 Formats (eBook, Paper, Hard) + 100+ Platforms!
           </span>
-          <span className="hidden lg:inline-flex items-center gap-1 text-amber-400 group-hover:text-amber-300 font-black text-[11px] underline ml-1">
-            Claim €499 Deal &rarr;
+          <span className="hidden lg:inline-flex items-center gap-1 text-amber-300 group-hover:text-white font-black text-[11px] underline ml-1">
+            Claim Christmas Deal &rarr;
           </span>
         </div>
         <div className="hidden sm:flex items-center gap-3.5 text-[11px]">
@@ -432,7 +433,7 @@ export default function Header({
               <span>Royalty Calculator</span>
             </button>
 
-            {/* €499 Special Offer Quick Link */}
+            {/* €499 Christmas Special Offer Quick Link */}
             <button
               onClick={() => {
                 handleNavClick('home');
@@ -440,11 +441,11 @@ export default function Header({
                   document.getElementById('special-offer')?.scrollIntoView({ behavior: 'smooth' });
                 }, 150);
               }}
-              className="px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer bg-gradient-to-r from-amber-500/15 via-amber-400/20 to-amber-500/15 hover:bg-amber-500/25 text-amber-900 border border-amber-500/40 flex items-center gap-1.5 shadow-2xs"
+              className="px-3 py-1.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer bg-gradient-to-r from-red-50 via-amber-50 to-emerald-50 hover:from-red-100 hover:to-emerald-100 text-red-900 border border-red-300/80 flex items-center gap-1.5 shadow-2xs whitespace-nowrap shrink-0"
             >
-              <Flame size={13} className="text-amber-600 fill-amber-600 animate-pulse" />
-              <span>€499 Package</span>
-              <span className="text-[9px] bg-amber-500 text-blue-950 px-1 py-0.2 rounded font-black">74% OFF</span>
+              <Gift size={13} className="text-red-700" />
+              <span>€499 Xmas Deal</span>
+              <span className="text-[9px] bg-red-700 text-white px-1.5 py-0.2 rounded font-black">74% OFF</span>
             </button>
 
           </div>
@@ -618,7 +619,7 @@ export default function Header({
         {mobileMenuOpen && (
           <div className="md:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-3 absolute top-full left-0 w-full shadow-2xl animate-fadeIn z-50 max-h-[80vh] overflow-y-auto">
             
-            {/* Promo Banner inside mobile menu */}
+            {/* Christmas Promo Banner inside mobile menu */}
             <div 
               onClick={() => {
                 setMobileMenuOpen(false);
@@ -627,16 +628,17 @@ export default function Header({
                   document.getElementById('special-offer')?.scrollIntoView({ behavior: 'smooth' });
                 }, 150);
               }}
-              className="bg-gradient-to-r from-blue-950 via-slate-900 to-amber-950 p-3.5 rounded-2xl border border-amber-500/40 text-white cursor-pointer shadow-md"
+              className="bg-gradient-to-r from-[#6b141a] via-[#13422b] to-[#0b0f19] p-3.5 rounded-2xl border border-amber-400/50 text-white cursor-pointer shadow-md"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="text-[9px] font-black uppercase tracking-wider bg-amber-500 text-blue-950 px-2 py-0.5 rounded-full">
-                  74% OFF FLASH DEAL
+                <span className="text-[9px] font-black uppercase tracking-wider bg-amber-400 text-red-950 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                  <Gift size={10} />
+                  <span>CHRISTMAS DEAL • 74% OFF</span>
                 </span>
-                <span className="text-xs font-black text-amber-400">Now €499</span>
+                <span className="text-xs font-black text-amber-300">Now €499</span>
               </div>
-              <p className="text-xs font-black text-white">Complete 3-Format Publishing Package</p>
-              <p className="text-[10px] text-gray-300 mt-0.5">Cover + Editing + eBook, Paper & Hardcover + 100+ Platforms</p>
+              <p className="text-xs font-black text-white">December Holiday 3-Format Publishing Package</p>
+              <p className="text-[10px] text-gray-200 mt-0.5">Cover + Editing + eBook, Paper & Hardcover + 100+ Platforms</p>
             </div>
 
             <a

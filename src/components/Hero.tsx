@@ -1,5 +1,6 @@
 import { useState, FormEvent } from 'react';
-import { CheckCircle2, Sparkles, Gift, BookOpen, ExternalLink, ShieldCheck, MapPin, Send, Flame, ArrowRight, Clock, Star, Zap, MessageCircle, MessageSquare, Loader2 } from 'lucide-react';
+import { CheckCircle2, Sparkles, Gift, BookOpen, ExternalLink, ShieldCheck, MapPin, Send, Flame, ArrowRight, Clock, Star, Zap, MessageCircle, MessageSquare, Loader2, Snowflake } from 'lucide-react';
+import christmasHeroBg from '../assets/images/christmas_santa_library_hero_1796643262824.jpg';
 
 interface HeroProps {
   onSubmitInquiry: (data: {
@@ -100,73 +101,111 @@ export default function Hero({ onSubmitInquiry, onOpenScorecard }: HeroProps) {
     "Stunning Custom 3D Cover Layouts & Interior Formatting",
   ];
 
-  return (
-    <section id="home" className="relative bg-gradient-to-b from-blue-50/50 via-white to-white pt-8 pb-20 overflow-hidden">
-      {/* Abstract Background Accents */}
-      <div className="absolute right-0 top-0 -mr-40 -mt-40 w-96 h-96 bg-blue-300 rounded-full blur-3xl opacity-20 pointer-events-none"></div>
-      <div className="absolute left-0 bottom-0 -ml-40 -mb-40 w-96 h-96 bg-amber-200 rounded-full blur-3xl opacity-25 pointer-events-none"></div>
+  const snowParticles = [
+    { left: '6%', duration: '11s', delay: '0s', size: 12 },
+    { left: '16%', duration: '14s', delay: '2s', size: 10 },
+    { left: '28%', duration: '9.5s', delay: '1.2s', size: 14 },
+    { left: '42%', duration: '13s', delay: '3.5s', size: 10 },
+    { left: '56%', duration: '10.5s', delay: '0.8s', size: 12 },
+    { left: '69%', duration: '12.5s', delay: '2.7s', size: 11 },
+    { left: '82%', duration: '9s', delay: '1.8s', size: 13 },
+    { left: '93%', duration: '13.5s', delay: '0.4s', size: 10 },
+  ];
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+  return (
+    <section id="home" className="relative bg-gradient-to-br from-[#071318] via-[#0b1f18] to-[#260b10] pt-8 pb-20 overflow-hidden text-white">
+      {/* Christmas Santa Library Background Image + Calibrated Contrast Scrim */}
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
+        <img
+          src={christmasHeroBg}
+          alt="Santa Claus placing a gold-embossed hardcover book beside a Christmas tree in a classic library"
+          referrerPolicy="no-referrer"
+          onError={(e) => {
+            (e.currentTarget as HTMLImageElement).style.display = 'none';
+          }}
+          className="w-full h-full object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#060f17]/90 via-[#071614]/75 to-[#060f17]/45" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#060f17]/90 via-transparent to-[#060f17]/55" />
+      </div>
+
+      {/* Subtle Compositor Snowfall */}
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+        {snowParticles.map((flake, idx) => (
+          <Snowflake
+            key={idx}
+            size={flake.size}
+            className="snowflake-particle absolute top-0 text-white/45"
+            style={{
+              left: flake.left,
+              ['--snow-duration' as string]: flake.duration,
+              ['--snow-delay' as string]: flake.delay,
+            }}
+          />
+        ))}
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Side: Compelling Copy & Attention-Grabbing Offer Spotlight */}
           <div className="lg:col-span-7 space-y-6">
             <div className="flex flex-wrap items-center gap-2 animate-fadeIn">
-              <div className="inline-flex items-center gap-2 bg-blue-900/10 border border-blue-900/20 text-blue-950 px-3 py-1 rounded-full text-xs font-bold leading-none">
-                <Sparkles size={13} className="text-amber-500 fill-amber-500" />
-                <span>THE GOLD STANDARD IN BOOK PUBLISHING</span>
+              <div className="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-amber-300/40 text-amber-200 px-3 py-1 rounded-full text-xs font-bold leading-none">
+                <Snowflake size={13} className="text-amber-300" />
+                <span>DECEMBER CHRISTMAS EVENT • ENDS DEC 31</span>
               </div>
               <a 
                 href="https://maps.google.com/?q=Perkins+Publisher+G%C4%A7ajnsielem+Malta"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-950 px-3 py-1 rounded-full text-[11px] font-black leading-none transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white px-3 py-1 rounded-full text-[11px] font-black leading-none transition-colors cursor-pointer"
                 title="View Perkins Publisher on Google Maps"
               >
-                <MapPin size={12} className="text-red-500 shrink-0" />
+                <MapPin size={12} className="text-red-400 shrink-0" />
                 <span>Għajnsielem, Gozo, GSM 1010, Malta</span>
-                <span className="text-amber-600">•</span>
-                <span className="text-blue-900 underline font-black flex items-center gap-0.5">
+                <span className="text-amber-300">•</span>
+                <span className="text-amber-300 underline font-black flex items-center gap-0.5">
                   View on Maps
                   <ExternalLink size={10} />
                 </span>
               </a>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-blue-950 leading-none tracking-tight">
-              Make Your Book A <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-900 to-amber-600">Best Seller</span> With Our Expert Book Publishing Services
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-white leading-none tracking-tight drop-shadow-sm">
+              Make Your Book A <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">Best Seller</span> With Our Expert Book Publishing Services
             </h1>
 
-            {/* UNMISSABLE ATTENTION-GRABBING €499 HERO OFFER SPOTLIGHT BANNER */}
-            <div className="relative overflow-hidden rounded-2xl border-2 border-amber-500 bg-gradient-to-br from-amber-500/15 via-amber-400/20 to-orange-500/15 p-5 sm:p-6 shadow-2xl shadow-amber-500/20 ring-4 ring-amber-500/20 animate-fadeIn">
-              {/* Subtle pulsing background glow */}
-              <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-amber-400/30 rounded-full blur-2xl pointer-events-none animate-pulse" />
+            {/* CHRISTMAS €499 HERO OFFER SPOTLIGHT BANNER */}
+            <div className="relative overflow-hidden rounded-2xl border-2 border-amber-400/75 bg-white/95 backdrop-blur-md p-5 sm:p-6 shadow-2xl shadow-black/40 ring-4 ring-amber-400/20 animate-fadeIn">
+              {/* Subtle seasonal glow */}
+              <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-400/15 rounded-full blur-2xl pointer-events-none" />
               
               {/* Top Banner Tags */}
               <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3.5">
-                <div className="inline-flex items-center gap-2 bg-gradient-to-r from-red-600 via-amber-600 to-amber-500 text-white px-3.5 py-1 rounded-full text-xs font-black tracking-wider uppercase shadow-md animate-pulse">
-                  <Flame size={14} className="fill-white" />
-                  <span>FLASH OFFER • 74% DISCOUNT</span>
+                <div className="inline-flex items-center gap-2 bg-gradient-to-r from-red-800 via-red-700 to-emerald-800 text-white px-3.5 py-1 rounded-full text-xs font-black tracking-wider uppercase shadow-md">
+                  <Gift size={14} className="text-amber-300" />
+                  <span>CHRISTMAS DEAL • 74% DISCOUNT</span>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-black text-amber-950 bg-white/90 border border-amber-300 px-3 py-1 rounded-full shadow-2xs">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping shrink-0" />
-                  <span>Only 4 of 15 Subsidized Slots Left</span>
+                <div className="flex items-center gap-2 text-xs font-black text-emerald-950 bg-white/95 border border-emerald-300 px-3 py-1 rounded-full shadow-2xs">
+                  <Snowflake size={12} className="text-red-700 shrink-0" />
+                  <span>Only 4 of 15 December Slots Left</span>
                 </div>
               </div>
 
               {/* Price & Primary Value Proposition */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-500/40 pb-4 mb-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-red-900/15 pb-4 mb-4">
                 <div>
                   <div className="flex items-baseline gap-3">
                     <span className="text-4xl sm:text-5xl font-black text-blue-950 tracking-tight">€499</span>
-                    <span className="text-xl text-gray-400 font-bold line-through">€1,899</span>
-                    <span className="bg-amber-500 text-blue-950 text-xs font-black px-2.5 py-1 rounded-md uppercase tracking-wider shadow-xs">
+                    <span className="text-xl text-gray-500 font-bold line-through">€1,899</span>
+                    <span className="bg-red-800 text-amber-300 text-xs font-black px-2.5 py-1 rounded-md uppercase tracking-wider shadow-xs">
                       SAVE €1,400
                     </span>
                   </div>
                   <p className="text-sm font-black text-blue-950 mt-1 flex items-center gap-1.5">
-                    <Zap size={14} className="text-amber-600 fill-amber-600" />
-                    <span>Complete 3-Format Publishing Package — Zero Hidden Fees</span>
+                    <Gift size={14} className="text-red-700" />
+                    <span>Christmas 3-Format Publishing Package — Valid Through Dec 31</span>
                   </p>
                 </div>
 
@@ -182,9 +221,9 @@ export default function Hero({ onSubmitInquiry, onOpenScorecard }: HeroProps) {
                         nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
                       }
                     }}
-                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-950 via-slate-900 to-blue-950 hover:from-amber-500 hover:to-amber-600 text-white hover:text-blue-950 px-5 py-3 rounded-xl font-black text-xs uppercase tracking-wider shadow-xl transition-all transform hover:-translate-y-0.5 cursor-pointer whitespace-nowrap active:scale-95 border border-amber-400/40"
+                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-red-800 via-emerald-900 to-blue-950 hover:from-amber-500 hover:to-amber-600 text-white hover:text-blue-950 px-5 py-3 rounded-xl font-black text-xs uppercase tracking-wider shadow-xl transition-all transform hover:-translate-y-0.5 cursor-pointer whitespace-nowrap active:scale-95 border border-amber-400/40"
                   >
-                    <span>Claim €499 Deal Now</span>
+                    <span>Claim €499 Christmas Deal</span>
                     <ArrowRight size={14} />
                   </button>
 
@@ -230,23 +269,23 @@ export default function Hero({ onSubmitInquiry, onOpenScorecard }: HeroProps) {
               </div>
             </div>
 
-            <p className="text-base sm:text-lg text-gray-600 max-w-2xl font-medium leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-100 max-w-2xl font-medium leading-relaxed">
               We provide professional manuscript polishing, award-winning illustration artwork, custom formats, and global distribution. 
-              <span className="font-extrabold text-blue-950 ml-1">From our Malta / EU office in Għajnsielem, Malta, Perkins Publisher offers full-scale self-publishing solutions where you keep 100% of your royalties and rights.</span> We guide you every step of the way.
+              <span className="font-extrabold text-amber-300 ml-1">From our Malta / EU office in Għajnsielem, Malta, Perkins Publisher offers full-scale self-publishing solutions where you keep 100% of your royalties and rights.</span> We guide you every step of the way.
             </p>
 
             {/* Checklist of Benefits */}
             <div className="space-y-2.5 pt-1">
               {highlights.map((text, idx) => (
                 <div key={idx} className="flex items-start gap-3">
-                  <CheckCircle2 className="text-amber-500 shrink-0 mt-0.5" size={17} />
-                  <span className="text-sm font-bold text-gray-700">{text}</span>
+                  <CheckCircle2 className="text-amber-400 shrink-0 mt-0.5" size={17} />
+                  <span className="text-sm font-bold text-slate-100">{text}</span>
                 </div>
               ))}
             </div>
 
             {/* Authentic Credentials & Direct Google Maps Verification */}
-            <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-gray-100">
+            <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-white/15">
               <div className="flex -space-x-2">
                 <img 
                   className="w-9 h-9 rounded-full border-2 border-white object-cover" 
@@ -286,25 +325,25 @@ export default function Hero({ onSubmitInquiry, onOpenScorecard }: HeroProps) {
                 />
               </div>
               <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2.5 text-blue-950 font-bold text-sm">
+                <div className="flex flex-wrap items-center gap-2.5 text-white font-bold text-sm">
                   <span className="flex items-center gap-1.5">
-                    <CheckCircle2 size={16} className="text-emerald-600" />
-                    <span>100% Author Royalties & Rights Retained</span>
+                    <CheckCircle2 size={16} className="text-emerald-400" />
+                    <span>100% Author Royalties &amp; Rights Retained</span>
                   </span>
-                  <span className="text-slate-300">•</span>
-                  <span className="flex items-center gap-1 text-slate-700 text-xs font-semibold">
-                    <ShieldCheck size={14} className="text-blue-700" />
-                    <span>EU ISBN & Legal Deposit</span>
+                  <span className="text-slate-400">•</span>
+                  <span className="flex items-center gap-1 text-slate-200 text-xs font-semibold">
+                    <ShieldCheck size={14} className="text-amber-300" />
+                    <span>EU ISBN &amp; Legal Deposit</span>
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-gray-500 font-semibold">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300 font-semibold">
                   <span>Registered in Malta (EU)</span>
                   <span>•</span>
                   <a 
                     href="https://maps.google.com/?q=Perkins+Publisher+G%C4%A7ajnsielem+Malta"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-blue-700 hover:text-blue-900 font-bold inline-flex items-center gap-1 underline transition-colors cursor-pointer"
+                    className="text-amber-300 hover:text-white font-bold inline-flex items-center gap-1 underline transition-colors cursor-pointer"
                     title="View Perkins Publisher on Google Maps"
                   >
                     <span>View Location on Google Maps</span>
@@ -317,28 +356,28 @@ export default function Hero({ onSubmitInquiry, onOpenScorecard }: HeroProps) {
 
           {/* Right Side: Lead submission form transformed into the €499 Claim Engine */}
           <div className="lg:col-span-5 relative">
-            <div className="bg-white rounded-2xl shadow-2xl border-2 border-amber-500/80 ring-4 ring-amber-500/10 relative overflow-hidden">
+            <div className="bg-white/95 backdrop-blur-md text-gray-900 rounded-2xl shadow-2xl border-2 border-amber-400/80 ring-4 ring-amber-400/15 relative overflow-hidden">
               
               {/* Header Banner on the Form Card */}
-              <div className="bg-gradient-to-r from-blue-950 via-slate-900 to-amber-950 text-white px-5 py-3 flex items-center justify-between border-b border-amber-500/30">
+              <div className="bg-gradient-to-r from-[#7f1d1d] via-[#064e3b] to-[#0f172a] text-white px-5 py-3 flex items-center justify-between border-b border-amber-400/35">
                 <div className="flex items-center gap-2">
-                  <Flame size={15} className="text-amber-400 fill-amber-400 animate-pulse" />
+                  <Gift size={15} className="text-amber-300" />
                   <span className="text-xs font-black uppercase tracking-wider text-amber-300">
-                    €499 Package Reservation
+                    €499 Christmas Reservation
                   </span>
                 </div>
-                <span className="text-[10px] font-black bg-amber-500 text-blue-950 px-2 py-0.5 rounded-full uppercase tracking-wider">
-                  74% OFF
+                <span className="text-[10px] font-black bg-amber-400 text-red-950 px-2 py-0.5 rounded-full uppercase tracking-wider">
+                  DEC 74% OFF
                 </span>
               </div>
 
               <div className="p-6 sm:p-7">
                 <h3 className="text-xl font-extrabold text-blue-950 mb-1 flex items-center gap-2">
-                  <BookOpen size={18} className="text-amber-500" />
-                  <span>Claim Your €499 Package</span>
+                  <Gift size={18} className="text-red-700" />
+                  <span>Claim Your €499 Christmas Package</span>
                 </h3>
                 <p className="text-xs text-gray-500 font-bold mb-5">
-                  Receive your instant publishing proposal & lock in the subsidized €499 rate.
+                  Receive your instant publishing proposal & lock in our December holiday €499 rate.
                 </p>
 
                 {submitted ? (
@@ -346,9 +385,9 @@ export default function Hero({ onSubmitInquiry, onOpenScorecard }: HeroProps) {
                     <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto border border-green-200">
                       <CheckCircle2 size={36} className="text-green-500" />
                     </div>
-                    <h4 className="text-lg font-extrabold text-green-700">Inquiry & Promotion Claimed!</h4>
+                    <h4 className="text-lg font-extrabold text-green-700">Christmas Deal Reserved!</h4>
                     <p className="text-xs text-gray-600 font-bold leading-relaxed max-w-xs mx-auto">
-                      Your €499 publishing package reservation has been logged. Our senior publishing team will review your manuscript summary and contact you within 15 minutes.
+                      Your €499 December Christmas publishing package reservation has been logged. Our senior publishing team will review your manuscript summary and contact you within 15 minutes.
                     </p>
                   </div>
                 ) : (
@@ -452,10 +491,10 @@ export default function Hero({ onSubmitInquiry, onOpenScorecard }: HeroProps) {
                       <div className="text-left">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <span className="text-xs font-black text-blue-950 uppercase">
-                            Lock In €499 Complete Package
+                            Lock In €499 Christmas Package
                           </span>
-                          <span className="text-[9px] bg-amber-500 text-blue-950 px-1.5 py-0.2 rounded font-black uppercase">
-                            74% OFF
+                          <span className="text-[9px] bg-red-800 text-amber-300 px-1.5 py-0.2 rounded font-black uppercase">
+                            DEC 74% OFF
                           </span>
                         </div>
                         <p className="text-[10.5px] text-gray-600 font-bold leading-tight mt-0.5">
@@ -486,8 +525,8 @@ export default function Hero({ onSubmitInquiry, onOpenScorecard }: HeroProps) {
                         </>
                       ) : (
                         <>
-                          <Flame size={15} className="fill-current text-blue-950" />
-                          <span>{applyPromoOffer ? 'Claim €499 Package & Get Proposal' : 'Get My Editorial Proposal'}</span>
+                          <Gift size={15} className="text-red-800" />
+                          <span>{applyPromoOffer ? 'Claim €499 Christmas Package' : 'Get My Editorial Proposal'}</span>
                           <ArrowRight size={14} />
                         </>
                       )}
@@ -542,15 +581,15 @@ export default function Hero({ onSubmitInquiry, onOpenScorecard }: HeroProps) {
         </div>
 
         {/* Brand partners scroll strip */}
-        <div className="mt-16 pt-8 border-t border-gray-100">
-          <p className="text-center text-xs text-gray-400 font-extrabold tracking-widest uppercase mb-6">
+        <div className="mt-16 pt-8 border-t border-white/15">
+          <p className="text-center text-xs text-slate-200 font-extrabold tracking-widest uppercase mb-6">
             Global Books Distributed & Indexed On Major Retailing Channels
           </p>
           <div className="grid grid-cols-3 md:grid-cols-6 gap-6 items-center">
             {trustSymbols.map((sym, index) => (
               <div
                 key={index}
-                className={`bg-white hover:bg-gray-50 border border-gray-100 p-3.5 rounded-xl shadow-sm text-center font-bold text-xs text-blue-950 transition-all duration-300 flex items-center justify-center gap-1.5 ${sym.color} hover:shadow-md cursor-pointer`}
+                className={`bg-white/95 hover:bg-white border border-white/20 p-3.5 rounded-xl shadow-md text-center font-bold text-xs text-blue-950 transition-all duration-300 flex items-center justify-center gap-1.5 ${sym.color} hover:shadow-lg cursor-pointer`}
               >
                 <span className="text-base">{sym.icon}</span>
                 <span>{sym.text}</span>

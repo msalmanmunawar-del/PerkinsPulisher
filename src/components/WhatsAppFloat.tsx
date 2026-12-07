@@ -35,7 +35,7 @@ export default function WhatsAppFloat({ onOpenConsultation }: WhatsAppFloatProps
 
   const topics = [
     { label: '📖 Publish a Book', text: 'Hello Perkins Publisher, I would like to inquire about publishing my book.' },
-    { label: '🔥 Claim €499 Offer', text: 'Hello, I would like to claim the €499 All-Inclusive Publishing Package for my manuscript.' },
+    { label: '🎄 Claim €499 Christmas Deal', text: 'Hello, I would like to claim the December Christmas €499 All-Inclusive Publishing Package for my manuscript.' },
     { label: '✍️ Ghostwriting', text: 'Hello, I am looking for professional ghostwriting services for my upcoming book.' },
     { label: '💰 Custom Quote', text: 'Hello, I would like to request an editorial review and custom publishing quote.' },
   ];

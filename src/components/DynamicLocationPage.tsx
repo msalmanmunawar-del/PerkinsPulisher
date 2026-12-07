@@ -597,10 +597,10 @@ export default function DynamicLocationPage({
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <span className="text-xs font-black text-amber-300 uppercase flex items-center gap-1.5">
                         <Flame size={13} className="text-amber-400 fill-amber-400 animate-pulse" />
-                        <span>Apply European €499 Complete Publishing Grant (74% OFF)</span>
+                        <span>Apply December €499 Christmas Publishing Grant (74% OFF)</span>
                       </span>
-                      <span className="text-[10px] bg-amber-500 text-blue-950 px-2 py-0.5 rounded font-black uppercase">
-                        SAVE €1,400
+                      <span className="text-[10px] bg-red-800 text-amber-300 px-2 py-0.5 rounded font-black uppercase border border-amber-400/30">
+                        DEC GIFT • SAVE €1,400
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-300 font-medium mt-1">

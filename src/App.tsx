@@ -26,7 +26,7 @@ const ContactPage = lazy(() => import('./components/ContactPage'));
 const WhatsAppFloat = lazy(() => import('./components/WhatsAppFloat'));
 const GoogleIndexingConsole = lazy(() => import('./components/GoogleIndexingConsole'));
 
-import { X, CheckCircle, Sparkles, Phone, Award, BookOpen, Loader2, Flame, MessageCircle, ArrowRight } from 'lucide-react';
+import { X, CheckCircle, Sparkles, Phone, Award, BookOpen, Loader2, Flame, MessageCircle, ArrowRight, Gift } from 'lucide-react';
 
 const VALID_SERVICES = new Set([
   'ghostwriting',
@@ -1032,12 +1032,12 @@ export default function App() {
               ) : (
                 <form onSubmit={handleModalSubmit} className="space-y-4">
                   
-                  {/* Special €499 Promotion Highlight Banner */}
+                  {/* Special €499 Christmas Promotion Highlight Banner */}
                   <div 
                     onClick={() => setModalClaimPromo(!modalClaimPromo)}
                     className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-start gap-3 select-none ${
                       modalClaimPromo 
-                        ? 'bg-gradient-to-r from-amber-500/15 via-amber-400/20 to-amber-500/15 border-amber-500/50 shadow-xs' 
+                        ? 'bg-gradient-to-r from-red-500/10 via-amber-400/20 to-emerald-500/10 border-red-800/40 shadow-xs' 
                         : 'bg-slate-50 border-gray-200 hover:bg-slate-100'
                     }`}
                   >
@@ -1053,15 +1053,15 @@ export default function App() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-black text-blue-950 uppercase flex items-center gap-1.5">
-                          <Flame size={13} className="text-amber-600 fill-amber-600 animate-pulse" />
-                          <span>Apply €499 Complete Package (74% OFF)</span>
+                          <Gift size={13} className="text-red-700" />
+                          <span>Apply €499 Christmas Package (74% OFF)</span>
                         </span>
-                        <span className="text-[9px] bg-amber-500 text-blue-950 px-1.5 py-0.2 rounded font-black uppercase">
-                          SAVE €1,400
+                        <span className="text-[9px] bg-red-800 text-amber-300 px-1.5 py-0.2 rounded font-black uppercase">
+                          DEC GIFT • SAVE €1,400
                         </span>
                       </div>
                       <p className="text-[10.5px] text-gray-600 font-bold mt-0.5 leading-snug">
-                        Custom Cover + Full Editing + 3 Formats (eBook, Paperback, Hardcover) + 100+ Major Platforms. Was €1,899 &rarr; <strong className="text-amber-700 font-black">Now €499 flat</strong>.
+                        Custom Cover + Full Editing + 3 Formats (eBook, Paperback, Hardcover) + 100+ Major Platforms. Was €1,899 &rarr; <strong className="text-red-800 font-black">Now €499 flat</strong> through Dec 31.
                       </p>
                     </div>
                   </div>
@@ -1259,7 +1259,7 @@ export default function App() {
                         <span>{t.submitting}</span>
                       </>
                     ) : (
-                      <span>{modalClaimPromo ? 'Claim €499 Complete Publishing Package & Proposal' : t.submitBtn}</span>
+                      <span>{modalClaimPromo ? 'Claim €499 Christmas Publishing Package' : t.submitBtn}</span>
                     )}
                   </button>
                 </form>
