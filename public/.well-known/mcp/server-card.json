@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-03-26",
+  "name": "perkins-publisher",
+  "title": "Perkins Publisher MCP Server",
+  "description": "Read-only Model Context Protocol server for Perkins Publisher providing publishing service catalog details, transparent €499 package pricing estimates, regional publishing desk specifications, and official contact metadata.",
+  "endpoint": "https://www.perkinspublisher.com/api/mcp",
+  "serverInfo": {
+    "name": "perkins-publisher",
+    "title": "Perkins Publisher MCP Server",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/api/mcp"
+  },
+  "authentication": {
+    "type": "none",
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_publishing_services",
+      "description": "List core book publishing, editing, ghostwriting, cover design, and distribution services offered by Perkins Publisher."
+    },
+    {
+      "name": "estimate_publishing_quote",
+      "description": "Calculate an indicative flat-rate publishing estimate in EUR based on selected services and manuscript word count."
+    },
+    {
+      "name": "get_contact_info",
+      "description": "Return official Malta EU headquarters address, email, phone numbers, and regional desk coverage."
+    }
+  ],
+  "documentationUrl": "https://www.perkinspublisher.com/llms.txt"
+}

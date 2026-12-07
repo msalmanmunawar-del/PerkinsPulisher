@@ -21,11 +21,54 @@ const DynamicServicePage = lazy(() => import('./components/DynamicServicePage'))
 const DynamicIndustryPage = lazy(() => import('./components/DynamicIndustryPage'));
 const DynamicLocationPage = lazy(() => import('./components/DynamicLocationPage'));
 const KnowledgeHub = lazy(() => import('./components/KnowledgeHub'));
+const AboutPage = lazy(() => import('./components/AboutPage'));
 const ContactPage = lazy(() => import('./components/ContactPage'));
 const WhatsAppFloat = lazy(() => import('./components/WhatsAppFloat'));
 const GoogleIndexingConsole = lazy(() => import('./components/GoogleIndexingConsole'));
 
 import { X, CheckCircle, Sparkles, Phone, Award, BookOpen, Loader2, Flame, MessageCircle, ArrowRight } from 'lucide-react';
+
+const VALID_SERVICES = new Set([
+  'ghostwriting',
+  'editing',
+  'book-design',
+  'cover-design',
+  'publishing',
+  'distribution',
+  'book-distribution',
+  'kdp',
+  'business',
+  'memoirs',
+  'children',
+  'audiobook',
+  'marketing',
+  'pr-branding',
+  'linkedin',
+  'podcast-speaking'
+]);
+
+const VALID_INDUSTRIES = new Set([
+  'coaches',
+  'consultants',
+  'doctors',
+  'lawyers',
+  'entrepreneurs',
+  'ceos'
+]);
+
+const VALID_LOCATIONS = new Set([
+  'uk-london',
+  'germany-berlin',
+  'switzerland-zurich',
+  'australia',
+  'new-zealand',
+  'ireland',
+  'france',
+  'paris',
+  'greece',
+  'athens',
+  'malta'
+]);
 
 const MODAL_TRANSLATIONS = {
   en: {
@@ -223,22 +266,23 @@ export default function App() {
     }
     if (pathname.startsWith('/services/')) {
       const serviceId = pathname.replace('/services/', '').trim();
-      return serviceId ? `service-${serviceId}` : 'home';
+      return VALID_SERVICES.has(serviceId) ? `service-${serviceId}` : 'not-found';
     }
     if (pathname === '/industries') {
       return 'home';
     }
     if (pathname.startsWith('/industries/')) {
       const industryId = pathname.replace('/industries/', '').trim();
-      return industryId ? `industry-${industryId}` : 'home';
+      return VALID_INDUSTRIES.has(industryId) ? `industry-${industryId}` : 'not-found';
     }
     if (pathname === '/locations') {
       return 'home';
     }
     if (pathname.startsWith('/locations/')) {
       const locationId = pathname.replace('/locations/', '').trim();
-      return locationId ? `location-${locationId}` : 'home';
+      return VALID_LOCATIONS.has(locationId) ? `location-${locationId}` : 'not-found';
     }
+    if (pathname === '/about') return 'about';
     if (pathname === '/contact') return 'contact';
     if (pathname === '/knowledge-hub') return 'knowledge-hub';
     if (pathname === '/calculator') return 'calculator';
@@ -248,16 +292,17 @@ export default function App() {
     if (pathname === '/privacy') return 'privacy';
     if (pathname === '/terms') return 'terms';
 
-    return 'home';
+    return 'not-found';
   };
 
   // Convert activePage state to canonical clean path URL
   const getPathForPage = (page: string): string => {
     if (page === 'home') return '/';
+    if (page === 'not-found') return window.location.pathname || '/';
     if (page.startsWith('service-')) return `/services/${page.replace('service-', '')}`;
     if (page.startsWith('industry-')) return `/industries/${page.replace('industry-', '')}`;
     if (page.startsWith('location-')) return `/locations/${page.replace('location-', '')}`;
-    if (['contact', 'knowledge-hub', 'calculator', 'reviews', 'seo-scorecard', 'indexing-status', 'privacy', 'terms'].includes(page)) {
+    if (['about', 'contact', 'knowledge-hub', 'calculator', 'reviews', 'seo-scorecard', 'indexing-status', 'privacy', 'terms'].includes(page)) {
       return `/${page}`;
     }
     return `/${page}`;
@@ -300,12 +345,20 @@ export default function App() {
 
   // Synchronize browser URL with activePage using window.history.pushState
   useEffect(() => {
+    if (activePage === 'not-found') return;
+
     const targetPath = getPathForPage(activePage);
     const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
 
     // If pathname doesn't match target or if there is an outdated hash, update history
     if (currentPath !== targetPath || window.location.hash.startsWith('#/')) {
       window.history.pushState({ page: activePage }, '', targetPath);
+    }
+
+    if (activePage === 'seo-scorecard') {
+      setTimeout(() => document.getElementById('seo-scorecard')?.scrollIntoView({ behavior: 'smooth' }), 150);
+    } else if (activePage === 'reviews') {
+      setTimeout(() => document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' }), 150);
     }
   }, [activePage]);
 
@@ -499,7 +552,7 @@ export default function App() {
       {/* Main Client Replica Site */}
       <main className="flex-grow bg-white text-gray-800">
         
-        {activePage === 'home' && (
+        {['home', 'calculator', 'reviews', 'seo-scorecard'].includes(activePage) && (
           <>
             {/* Hero Section with Quick Book estimate and checklist */}
             <Hero
@@ -670,6 +723,16 @@ export default function App() {
             />
           )}
 
+          {activePage === 'about' && (
+            <AboutPage
+              onNavigate={setActivePage}
+              onOpenConsultation={() => {
+                setSelectedServiceId(undefined);
+                setConsultationModalOpen(true);
+              }}
+            />
+          )}
+
           {activePage === 'contact' && (
             <ContactPage
               onSubmitInquiry={(data) => {
@@ -796,6 +859,76 @@ export default function App() {
                 >
                   Return to Home
                 </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activePage === 'not-found' && (
+          <div className="py-24 bg-slate-50 min-h-[60vh] flex items-center">
+            <div className="max-w-2xl mx-auto px-6 bg-white p-10 rounded-3xl border border-gray-200/85 shadow-sm text-center space-y-6">
+              <span className="inline-block text-[10px] font-black text-amber-700 bg-amber-100 px-3 py-1 rounded-full uppercase tracking-widest font-mono">
+                HTTP 404 &bull; Not Found
+              </span>
+              <h1 className="text-3xl sm:text-4xl font-black text-blue-950 font-serif">
+                404 — Page Not Found
+              </h1>
+              <p className="text-sm text-slate-600 font-medium leading-relaxed">
+                The page you requested does not exist or has moved. Explore our publishing services or contact our Malta headquarters directly.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3 pt-2">
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      setActivePage('home');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                  className="bg-blue-950 text-white hover:bg-amber-500 hover:text-blue-950 transition-colors px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider"
+                >
+                  Homepage
+                </a>
+                <a
+                  href="/about"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      setActivePage('about');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                  className="bg-slate-100 text-blue-950 hover:bg-slate-200 transition-colors px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider"
+                >
+                  About Us
+                </a>
+                <a
+                  href="/contact"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      setActivePage('contact');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                  className="bg-slate-100 text-blue-950 hover:bg-slate-200 transition-colors px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider"
+                >
+                  Contact
+                </a>
+                <a
+                  href="/terms"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      setActivePage('terms');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
+                  className="bg-slate-100 text-blue-950 hover:bg-slate-200 transition-colors px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider"
+                >
+                  Terms
+                </a>
               </div>
             </div>
           </div>

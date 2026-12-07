@@ -36,6 +36,13 @@ export default function Footer({ logoConfig, onNavigate }: FooterProps) {
     }
   };
 
+  const handleAnchorNav = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      handleNav(id);
+    }
+  };
+
   const renderLogo = () => {
     if (!logoConfig) return null;
 
@@ -119,25 +126,30 @@ export default function Footer({ logoConfig, onNavigate }: FooterProps) {
             <h4 className="text-white text-[11px] font-black tracking-widest uppercase">EXPLORE PORTALS</h4>
             <ul className="space-y-2.5 font-bold">
               <li>
-                <button onClick={() => handleNav('home')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
+                <a href="/" onClick={(e) => handleAnchorNav(e, 'home')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
                   Author Hero Launchpad
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('knowledge-hub')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
+                <a href="/about" onClick={(e) => handleAnchorNav(e, 'about')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
+                  About Perkins Publisher
+                </a>
+              </li>
+              <li>
+                <a href="/knowledge-hub" onClick={(e) => handleAnchorNav(e, 'knowledge-hub')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
                   Publishing Knowledge Hub
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('seo-scorecard')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
+                <a href="/seo-scorecard" onClick={(e) => handleAnchorNav(e, 'seo-scorecard')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
                   Publishing Readiness Scorecard
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('indexing-status')} className="hover:text-amber-400 transition-colors cursor-pointer text-left flex items-center gap-1.5 text-amber-400/90 font-mono text-[10px]">
+                <a href="/indexing-status" onClick={(e) => handleAnchorNav(e, 'indexing-status')} className="hover:text-amber-400 transition-colors cursor-pointer text-left flex items-center gap-1.5 text-amber-400/90 font-mono text-[10px]">
                   <span>⚡</span>
                   <span>Google Indexing & Schema Console</span>
-                </button>
+                </a>
               </li>
             </ul>
 
@@ -205,39 +217,39 @@ export default function Footer({ logoConfig, onNavigate }: FooterProps) {
             <h4 className="text-white text-[11px] font-black tracking-widest uppercase">CREATIVE SOLUTIONS</h4>
             <ul className="space-y-2.5 font-bold">
               <li>
-                <button onClick={() => handleNav('service-publishing')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
+                <a href="/services/publishing" onClick={(e) => handleAnchorNav(e, 'service-publishing')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
                   Turnkey Book Publishing & Distribution
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('service-cover-design')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
+                <a href="/services/cover-design" onClick={(e) => handleAnchorNav(e, 'service-cover-design')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
                   Book Cover Design & Typesetting
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('service-ghostwriting')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
+                <a href="/services/ghostwriting" onClick={(e) => handleAnchorNav(e, 'service-ghostwriting')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
                   Professional Ghostwriting
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('service-editing')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
+                <a href="/services/editing" onClick={(e) => handleAnchorNav(e, 'service-editing')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
                   Developmental Book Editing
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('service-kdp')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
+                <a href="/services/kdp" onClick={(e) => handleAnchorNav(e, 'service-kdp')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
                   Amazon KDP Setup & Prep
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('service-business')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
+                <a href="/services/business" onClick={(e) => handleAnchorNav(e, 'service-business')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
                   Business & Authority Books
-                </button>
+                </a>
               </li>
               <li>
-                <button onClick={() => handleNav('service-memoirs')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
+                <a href="/services/memoirs" onClick={(e) => handleAnchorNav(e, 'service-memoirs')} className="hover:text-amber-500 transition-colors cursor-pointer text-left block">
                   Memoirs & Legacy Publishing
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -337,15 +349,16 @@ export default function Footer({ logoConfig, onNavigate }: FooterProps) {
 
             {/* Quick Contact & Malta / EU Office Navigation */}
             <div className="pt-1 flex flex-col gap-1.5">
-              <button
-                onClick={() => handleNav('contact')}
+              <a
+                href="/contact"
+                onClick={(e) => handleAnchorNav(e, 'contact')}
                 className="inline-flex items-center gap-1 text-[11px] text-amber-400 hover:text-amber-300 font-bold cursor-pointer"
               >
                 <span>Contact Publishing Desks & Inquiries →</span>
-              </button>
+              </a>
               <button
                 onClick={() => handleNav('gmb-verified-profile')}
-                className="inline-flex items-center gap-1 text-[10px] text-slate-400 hover:text-white font-medium cursor-pointer"
+                className="inline-flex items-center gap-1 text-[10px] text-slate-400 hover:text-white font-medium cursor-pointer text-left"
               >
                 <span>View Malta / EU Office Credentials →</span>
               </button>
@@ -365,17 +378,21 @@ export default function Footer({ logoConfig, onNavigate }: FooterProps) {
           </div>
 
           <div className="flex flex-wrap justify-center gap-4 text-[10px] text-slate-500 font-black uppercase tracking-wider items-center">
-            <button onClick={() => onNavigate('contact')} className="hover:text-amber-500 transition-colors cursor-pointer">
+            <a href="/about" onClick={(e) => handleAnchorNav(e, 'about')} className="hover:text-amber-500 transition-colors cursor-pointer">
+              About
+            </a>
+            <span className="text-slate-700 select-none">•</span>
+            <a href="/contact" onClick={(e) => handleAnchorNav(e, 'contact')} className="hover:text-amber-500 transition-colors cursor-pointer">
               Contact
-            </button>
+            </a>
             <span className="text-slate-700 select-none">•</span>
-            <button onClick={() => onNavigate('privacy')} className="hover:text-amber-500 transition-colors cursor-pointer">
+            <a href="/privacy" onClick={(e) => handleAnchorNav(e, 'privacy')} className="hover:text-amber-500 transition-colors cursor-pointer">
               Privacy Policy
-            </button>
+            </a>
             <span className="text-slate-700 select-none">•</span>
-            <button onClick={() => onNavigate('terms')} className="hover:text-amber-500 transition-colors cursor-pointer">
+            <a href="/terms" onClick={(e) => handleAnchorNav(e, 'terms')} className="hover:text-amber-500 transition-colors cursor-pointer">
               Terms of Service
-            </button>
+            </a>
           </div>
 
         </div>

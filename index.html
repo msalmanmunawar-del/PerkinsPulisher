@@ -97,6 +97,11 @@
     <!-- Canonical Link Placement -->
     <link rel="canonical" href="https://www.perkinspublisher.com/" />
 
+    <!-- Agent & Machine-Readable Discovery Links -->
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt Guide" />
+    <link rel="alternate" type="text/markdown" href="/" title="Markdown Version" />
+    <link rel="mcp-server-card" type="application/json" href="/.well-known/mcp/server-card.json" />
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.perkinspublisher.com/" />
@@ -341,7 +346,46 @@
     </script>
     <!-- End of Tawk.to Script -->
 
-    <div id="root"></div>
+    <div id="root">
+      <header>
+        <nav aria-label="Primary Navigation">
+          <a href="/">Perkins Publisher</a>
+          <a href="/about">About</a>
+          <a href="/services/publishing">Publishing Services</a>
+          <a href="/knowledge-hub">Knowledge Hub</a>
+          <a href="/contact">Contact</a>
+        </nav>
+      </header>
+      <main>
+        <h1>Perkins Publisher — Professional Book Publishing &amp; Global Distribution</h1>
+        <p>
+          Headquartered in Għajnsielem, Gozo, Malta (EU), Perkins Publisher provides turnkey book publishing, professional ghostwriting, developmental editing, custom cover design, audiobook production, and global distribution across 40,000+ bookstores with 100% author copyright and royalty retention.
+        </p>
+        <section>
+          <h2>Core Publishing Services</h2>
+          <ul>
+            <li><a href="/services/publishing">Turnkey Book Publishing &amp; Global Distribution</a></li>
+            <li><a href="/services/ghostwriting">Professional Ghostwriting Services</a></li>
+            <li><a href="/services/editing">Developmental Editing &amp; Proofreading</a></li>
+            <li><a href="/services/cover-design">Custom Book Cover Design &amp; Typesetting</a></li>
+            <li><a href="/services/kdp">Amazon KDP Publishing Setup</a></li>
+            <li><a href="/services/audiobook">Audiobook Production (Audible &amp; ACX)</a></li>
+            <li><a href="/services/marketing">Strategic Book Marketing &amp; PR</a></li>
+          </ul>
+        </section>
+      </main>
+      <footer>
+        <p>Perkins Publisher &bull; Għajnsielem, Gozo, GSM 1010, Malta &bull; info@perkinspublisher.com &bull; +1 (803) 346-3495</p>
+        <nav aria-label="Company and Legal">
+          <a href="/about">About Perkins Publisher</a>
+          <a href="/contact">Contact Us</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/llms.txt">LLMs.txt</a>
+          <a href="/.well-known/mcp/server-card.json">MCP Server Card</a>
+        </nav>
+      </footer>
+    </div>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

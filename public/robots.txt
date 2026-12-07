@@ -1,10 +1,13 @@
 # Robots.txt for Perkins Publisher
-# Optimized for Google, Bing, and other major target search engines
+# Optimized for search engines and AI agents with explicit Content Signals
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
+Allow: /llms.txt
+Allow: /.well-known/mcp/server-card.json
 Disallow: /internal/
 Disallow: /citations
 Disallow: /indexing-status
 
-# Specifically request crawlers to read our high fidelity sitemap
+# Sitemap discovery
 Sitemap: https://www.perkinspublisher.com/sitemap.xml

@@ -5,6 +5,14 @@ import fs from "fs";
 import { createServer as createViteServer } from "vite";
 import nodemailer from "nodemailer";
 import dotenv from "dotenv";
+import {
+  AGENT_LINK_HEADER,
+  applyNotFoundMeta,
+  isValidSpaRoute,
+  prefersMarkdown,
+  registerAgentRoutes,
+  renderMarkdownForPath,
+} from "./agentRoutes";
 
 dotenv.config();
 
@@ -493,6 +501,39 @@ async function startServer() {
 
   // Middleware to parse incoming bodies as JSON (with payload size bound)
   app.use(express.json({ limit: "64kb" }));
+
+  // Agent discovery endpoints: /llms.txt, /robots.txt, /.well-known/mcp/server-card.json, /api/mcp
+  registerAgentRoutes(app);
+
+  // Markdown content negotiation for AI agents requesting Accept: text/markdown
+  app.use((req, res, next) => {
+    if (req.method !== "GET") return next();
+    const p = req.path || "/";
+    if (
+      p.startsWith("/api/") ||
+      p.startsWith("/.well-known/") ||
+      p.startsWith("/assets/") ||
+      p.startsWith("/src/") ||
+      p.startsWith("/@") ||
+      /\.(js|mjs|ts|tsx|css|png|jpg|jpeg|webp|svg|ico|woff2?|json|xml|txt|php|map)$/i.test(p)
+    ) {
+      return next();
+    }
+    if (!prefersMarkdown(req)) return next();
+
+    const md = renderMarkdownForPath(p);
+    res.setHeader("Vary", "Accept");
+    res.setHeader("Link", AGENT_LINK_HEADER);
+    if (md === null) {
+      return res
+        .status(404)
+        .type("text/markdown; charset=utf-8")
+        .send(
+          `# 404 — Page Not Found\n\nThe requested resource (\`${p}\`) does not exist on Perkins Publisher.\n\n- [Homepage](https://www.perkinspublisher.com/)\n- [About](https://www.perkinspublisher.com/about)\n- [Contact](https://www.perkinspublisher.com/contact)\n- [LLMs.txt](https://www.perkinspublisher.com/llms.txt)\n`
+        );
+    }
+    return res.status(200).type("text/markdown; charset=utf-8").send(md);
+  });
 
   // API route: View stored inquiries (JSON format - Admin Auth required)
   app.get("/api/inquiries", requireAdminAuth, (req, res) => {
@@ -1066,6 +1107,21 @@ const PAGE_METADATA: Record<string, PageMeta> = {
     description: "Official European headquarters of Perkins Publisher in Għajnsielem, Gozo, Malta. Professional book publishing, ghostwriting, and worldwide distribution under EU copyright laws.",
     canonical: "https://www.perkinspublisher.com/locations/malta"
   },
+  "/about": {
+    title: "About Perkins Publisher | European Book Publishing Company Malta",
+    description: "Learn about Perkins Publisher in Għajnsielem, Gozo, Malta: our transparent flat-fee publishing model, 100% author royalty retention, EU copyright protections, and global bookstore distribution.",
+    canonical: "https://www.perkinspublisher.com/about"
+  },
+  "/privacy": {
+    title: "Privacy Policy & GDPR Compliance | Perkins Publisher",
+    description: "Read the Perkins Publisher Privacy Policy covering GDPR compliance, manuscript NDA confidentiality, TLS security, and author opt-out rights.",
+    canonical: "https://www.perkinspublisher.com/privacy"
+  },
+  "/terms": {
+    title: "Terms of Service & 100% Royalty Protection | Perkins Publisher",
+    description: "Review Perkins Publisher terms of service, 100% author royalties and copyright retention, flat-rate pricing, and Maltese jurisdiction.",
+    canonical: "https://www.perkinspublisher.com/terms"
+  },
   "/knowledge-hub": {
     title: "Author Knowledge Hub & Publishing Guides | Perkins Publisher",
     description: "Free in-depth guides, industry comparisons, royalty calculators, and publishing roadmaps for fiction, non-fiction, memoir, and academic authors.",
@@ -1136,14 +1192,28 @@ function renderHtmlWithMeta(rawHtml: string, reqPath: string): string {
       server: { middlewareMode: true },
       appType: "custom",
     });
+    app.use((req, res, next) => {
+      if (req.method === "GET" && isValidSpaRoute(req.originalUrl)) {
+        res.setHeader("Link", AGENT_LINK_HEADER);
+        res.setHeader("Vary", "Accept");
+      }
+      next();
+    });
     app.use(vite.middlewares);
-    app.use("*", async (req, res, next) => {
+    app.get("*", async (req, res, next) => {
       const url = req.originalUrl;
+      const validRoute = isValidSpaRoute(url);
       try {
         let template = fs.readFileSync(path.resolve(process.cwd(), "index.html"), "utf-8");
         template = await vite.transformIndexHtml(url, template);
-        const transformed = renderHtmlWithMeta(template, url);
-        res.status(200).set({ "Content-Type": "text/html" }).end(transformed);
+        const transformed = validRoute
+          ? renderHtmlWithMeta(template, url)
+          : applyNotFoundMeta(template);
+        if (validRoute) {
+          res.setHeader("Link", AGENT_LINK_HEADER);
+        }
+        res.setHeader("Vary", "Accept");
+        res.status(validRoute ? 200 : 404).set({ "Content-Type": "text/html; charset=utf-8" }).end(transformed);
       } catch (e: any) {
         vite.ssrFixStacktrace(e);
         next(e);
@@ -1165,21 +1235,28 @@ function renderHtmlWithMeta(rawHtml: string, reqPath: string): string {
       immutable: true,
     }));
 
-    // 2. Static root assets with caching headers (excluding index.html)
+    // 2. Static root assets with caching headers (including .well-known dotfiles, excluding index.html)
     app.use(express.static(distPath, {
       maxAge: "1d",
-      index: false, // Don't auto-serve index.html so our dynamic meta handler intercepts it
+      index: false, // Don't auto-serve index.html so our dynamic meta & Link header handler intercepts it
+      dotfiles: "allow",
     }));
 
-    // 3. Fallback to index.html with dynamic SSR meta tag injection for crawlers and social share bots
+    // 3. Fallback to index.html with dynamic SSR meta tag injection, RFC 8288 Link header, and real 404 status for unknown URLs
     app.get("*", (req, res) => {
+      const url = req.originalUrl;
+      const validRoute = isValidSpaRoute(url);
       res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
+      if (validRoute) {
+        res.setHeader("Link", AGENT_LINK_HEADER);
+      }
+      res.setHeader("Vary", "Accept");
       try {
         const raw = cachedIndexHtml || fs.readFileSync(path.join(distPath, "index.html"), "utf-8");
-        const rendered = renderHtmlWithMeta(raw, req.path);
-        res.type("text/html; charset=utf-8").send(rendered);
+        const rendered = validRoute ? renderHtmlWithMeta(raw, url) : applyNotFoundMeta(raw);
+        res.status(validRoute ? 200 : 404).type("text/html; charset=utf-8").send(rendered);
       } catch (err: any) {
-        res.sendFile(path.join(distPath, "index.html"));
+        res.status(validRoute ? 200 : 404).sendFile(path.join(distPath, validRoute ? "index.html" : "404.html"));
       }
     });
     console.log("📦 [Perkins Backend] Static Production assets mounted with dynamic crawler SEO metadata & compression.");

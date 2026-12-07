@@ -160,14 +160,26 @@ export default function SEO({ activePage, subId }: SEOProps) {
       title = 'Contact Perkins Publisher | Book Publishing & Author Services';
       description = 'Contact Perkins Publisher to discuss book publishing, ghostwriting, editing, book design, marketing, and other professional publishing services.';
       canonical = 'https://www.perkinspublisher.com/contact';
+    } else if (activePage === 'about') {
+      title = 'About Perkins Publisher | European Book Publishing House in Malta';
+      description = 'Learn about Perkins Publisher, headquartered in Għajnsielem, Gozo, Malta. Our transparent flat-fee publishing model gives authors 100% copyrights, 100% royalties, and global distribution.';
+      canonical = 'https://www.perkinspublisher.com/about';
+    } else if (activePage === 'not-found') {
+      title = '404 Page Not Found | Perkins Publisher';
+      description = 'The requested page could not be found on Perkins Publisher.';
+      canonical = 'https://www.perkinspublisher.com/';
     }
 
-    // Handle internal/utility pages that should not be indexed or crawled
-    const isInternalAuditPage = activePage === 'citations' || activePage === 'indexing-status' || activePage.startsWith('internal-');
+    // Handle internal/utility pages or 404 pages that should not be indexed or crawled
+    const isNoIndexPage =
+      activePage === 'not-found' ||
+      activePage === 'citations' ||
+      activePage === 'indexing-status' ||
+      activePage.startsWith('internal-');
 
     const metaRobots = document.querySelector('meta[name="robots"]');
     if (metaRobots) {
-      if (isInternalAuditPage) {
+      if (isNoIndexPage) {
         metaRobots.setAttribute('content', 'noindex, nofollow, noarchive');
       } else {
         metaRobots.setAttribute('content', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
@@ -175,7 +187,12 @@ export default function SEO({ activePage, subId }: SEOProps) {
     }
 
     // Update document head
-    document.title = isInternalAuditPage ? `Internal Tool | Perkins Publisher` : title;
+    document.title =
+      activePage === 'not-found'
+        ? title
+        : isNoIndexPage
+          ? `Internal Tool | Perkins Publisher`
+          : title;
     
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', description);
@@ -211,7 +228,7 @@ export default function SEO({ activePage, subId }: SEOProps) {
 
     // On the homepage, canonical structured data is authoritatively provided by index.html.
     // Avoid creating duplicate or competing business entities on the homepage.
-    if (activePage === 'home') {
+    if (activePage === 'home' || activePage === 'not-found') {
       return;
     }
 
@@ -255,7 +272,8 @@ export default function SEO({ activePage, subId }: SEOProps) {
       'seo-scorecard': 'Audit Scorecard',
       'privacy': 'Privacy Policy',
       'terms': 'Terms of Service',
-      'contact': 'Contact Perkins Publisher'
+      'contact': 'Contact Perkins Publisher',
+      'about': 'About Perkins Publisher'
     };
 
     let pageLabel = pageNames[activePage];

@@ -1,11 +1,20 @@
+ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType application/json .json
+  AddType text/plain .txt
+  AddType text/markdown .md
+</IfModule>
+
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/x-javascript application/json application/xml image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/plain text/markdown text/xml text/css text/javascript application/javascript application/x-javascript application/json application/xml image/svg+xml
 </IfModule>
 
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresDefault "access plus 1 month"
   ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/markdown "access plus 0 seconds"
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType image/webp "access plus 1 year"
@@ -14,11 +23,49 @@
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  <FilesMatch "^index\.html$">
+    Header set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\"; title=\"LLMs.txt Guide\", </>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown Version\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\"; title=\"MCP Server Card\""
+    Header merge Vary "Accept"
+  </FilesMatch>
+</IfModule>
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # 1. Markdown content negotiation for AI agents requesting Accept: text/markdown
+  RewriteCond %{REQUEST_METHOD} ^GET$ [NC]
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_URI} !^/api/ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/ [NC]
+  RewriteCond %{REQUEST_URI} !\.(js|css|png|jpg|jpeg|webp|svg|ico|woff2|json|xml|txt|php)$ [NC]
+  RewriteRule ^ /api/markdown.php [L,QSA]
+
+  # 2. Direct PHP API rewrites for Apache/Hostinger shared hosting
+  RewriteRule ^api/inquiry/?$ /api/inquiry.php [L]
+  RewriteRule ^api/mcp/?$ /api/mcp.php [L]
+
+  # 3. Direct static files & existing directories (llms.txt, robots.txt, sitemap.xml, .well-known/*, assets/*)
   RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteRule ^404\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # 4. Google Search Console HTML verification files
+  RewriteRule ^google[a-zA-Z0-9]+\.html$ - [L]
+
+  # 5. Valid SPA routes -> index.html
+  RewriteRule ^$ /index.html [L]
+  RewriteRule ^(about|contact|knowledge-hub|calculator|reviews|seo-scorecard|indexing-status|privacy|terms|services|industries|locations)/?$ /index.html [L]
+  RewriteRule ^services/(ghostwriting|editing|publishing|cover-design|book-design|distribution|book-distribution|kdp|business|memoirs|children|audiobook|marketing|pr-branding|linkedin|podcast-speaking)/?$ /index.html [L]
+  RewriteRule ^industries/(coaches|consultants|doctors|lawyers|entrepreneurs|ceos)/?$ /index.html [L]
+  RewriteRule ^locations/(uk-london|germany-berlin|switzerland-zurich|australia|new-zealand|ireland|france|paris|greece|athens|malta)/?$ /index.html [L]
+
+  # 6. Return a real HTTP 404 for unknown / non-existent routes
+  RewriteRule ^ - [R=404,L]
 </IfModule>

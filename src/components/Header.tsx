@@ -97,6 +97,13 @@ export default function Header({
     }
   };
 
+  const handleAnchorNav = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      handleNavClick(id);
+    }
+  };
+
   const renderLogo = () => {
     if (!logoConfig) return null;
 
@@ -261,8 +268,9 @@ export default function Header({
           {/* Desktop Nav Items - Clean & Professional Layout */}
           <div className="hidden lg:flex items-center gap-1 xl:gap-1.5">
             
-            <button
-              onClick={() => handleNavClick('home')}
+            <a
+              href="/"
+              onClick={(e) => handleAnchorNav(e, 'home')}
               className={`px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activePage === 'home' 
                   ? 'text-blue-950 bg-blue-50/80 font-black shadow-2xs' 
@@ -270,7 +278,19 @@ export default function Header({
               }`}
             >
               Home
-            </button>
+            </a>
+
+            <a
+              href="/about"
+              onClick={(e) => handleAnchorNav(e, 'about')}
+              className={`px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                activePage === 'about' 
+                  ? 'text-blue-950 bg-blue-50/80 font-black shadow-2xs' 
+                  : 'text-slate-600 hover:text-amber-600 hover:bg-slate-50'
+              }`}
+            >
+              About
+            </a>
 
             {/* Services Dropdown */}
             <div className="relative group py-1">
@@ -373,8 +393,9 @@ export default function Header({
             </div>
 
             {/* Knowledge Hub */}
-            <button
-              onClick={() => handleNavClick('knowledge-hub')}
+            <a
+              href="/knowledge-hub"
+              onClick={(e) => handleAnchorNav(e, 'knowledge-hub')}
               className={`px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activePage === 'knowledge-hub' 
                   ? 'text-blue-950 bg-blue-50/80 font-black shadow-2xs' 
@@ -382,11 +403,12 @@ export default function Header({
               }`}
             >
               Knowledge Hub
-            </button>
+            </a>
 
             {/* Contact */}
-            <button
-              onClick={() => handleNavClick('contact')}
+            <a
+              href="/contact"
+              onClick={(e) => handleAnchorNav(e, 'contact')}
               className={`px-3 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 activePage === 'contact' 
                   ? 'text-blue-950 bg-blue-50/80 font-black shadow-2xs' 
@@ -394,7 +416,7 @@ export default function Header({
               }`}
             >
               Contact
-            </button>
+            </a>
 
             {/* Royalty Calculator */}
             <button
@@ -617,12 +639,20 @@ export default function Header({
               <p className="text-[10px] text-gray-300 mt-0.5">Cover + Editing + eBook, Paper & Hardcover + 100+ Platforms</p>
             </div>
 
-            <button
-              onClick={() => handleNavClick('home')}
-              className="w-full text-left py-2 px-3 rounded-md text-xs font-black uppercase tracking-wider text-slate-700 hover:bg-gray-50"
+            <a
+              href="/"
+              onClick={(e) => handleAnchorNav(e, 'home')}
+              className="block w-full text-left py-2 px-3 rounded-md text-xs font-black uppercase tracking-wider text-slate-700 hover:bg-gray-50"
             >
               Home
-            </button>
+            </a>
+            <a
+              href="/about"
+              onClick={(e) => handleAnchorNav(e, 'about')}
+              className="block w-full text-left py-2 px-3 rounded-md text-xs font-black uppercase tracking-wider text-slate-700 hover:bg-gray-50"
+            >
+              About
+            </a>
 
             {/* Mobile Services Accordion */}
             <div className="space-y-1">
@@ -697,22 +727,21 @@ export default function Header({
               )}
             </div>
 
-            <button
-              onClick={() => handleNavClick('knowledge-hub')}
-              className="w-full text-left py-2 px-3 rounded-md text-xs font-black uppercase tracking-wider text-slate-700 hover:bg-gray-50"
+            <a
+              href="/knowledge-hub"
+              onClick={(e) => handleAnchorNav(e, 'knowledge-hub')}
+              className="block w-full text-left py-2 px-3 rounded-md text-xs font-black uppercase tracking-wider text-slate-700 hover:bg-gray-50"
             >
               Knowledge Hub
-            </button>
+            </a>
 
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                handleNavClick('contact');
-              }}
-              className="w-full text-left py-2 px-3 rounded-md text-xs font-black uppercase tracking-wider text-slate-700 hover:bg-gray-50"
+            <a
+              href="/contact"
+              onClick={(e) => handleAnchorNav(e, 'contact')}
+              className="block w-full text-left py-2 px-3 rounded-md text-xs font-black uppercase tracking-wider text-slate-700 hover:bg-gray-50"
             >
               Contact
-            </button>
+            </a>
 
             {/* Mobile Royalty Calculator */}
             <button

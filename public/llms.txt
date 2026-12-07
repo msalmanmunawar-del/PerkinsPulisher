@@ -1,0 +1,49 @@
+# Perkins Publisher
+
+> Perkins Publisher is an international professional book publishing company headquartered in Għajnsielem, Gozo, Malta (European Union). We provide turnkey book publishing, ghostwriting, developmental editing, custom cover design, audiobook production, and worldwide wholesale/retail distribution across 40,000+ bookstores and libraries while authors retain 100% of their copyrights and royalties.
+
+- **Headquarters**: Għajnsielem, Gozo, GSM 1010, Malta (EU)
+- **Website**: https://www.perkinspublisher.com/
+- **Email**: info@perkinspublisher.com
+- **International Direct Phone / WhatsApp**: +1 (803) 346-3495
+- **Malta / EU Desk**: +356 9944 4044
+- **Flagship Offer**: €499 Complete Promotional Publishing Package (Custom 3D cover design, line editing, eBook + Paperback + Hardcover formatting, official EU ISBN, and distribution to 100+ platforms with 100% royalties retained)
+
+## Company & Legal
+
+- [About Perkins Publisher](https://www.perkinspublisher.com/about): Company background, Malta/EU legal jurisdiction, 100% author royalty model, and editorial standards.
+- [Contact Us](https://www.perkinspublisher.com/contact): Direct editorial inquiry form, phone desks, WhatsApp intake, and Malta office details.
+- [Terms of Service](https://www.perkinspublisher.com/terms): Author protections, 100% royalty and copyright ownership terms, flat-rate pricing, and delivery timelines.
+- [Privacy Policy](https://www.perkinspublisher.com/privacy): GDPR compliance, manuscript NDA confidentiality, and author data opt-out rights.
+- [Author Knowledge Hub](https://www.perkinspublisher.com/knowledge-hub): Guides on Amazon KDP Europe, IngramSpark distribution, ISBN registration, and self-publishing workflows.
+
+## Core Publishing Services
+
+- [Turnkey Book Publishing & Distribution](https://www.perkinspublisher.com/services/publishing): End-to-end production for eBook, paperback, and hardcover editions with 100% royalties.
+- [Professional Ghostwriting](https://www.perkinspublisher.com/services/ghostwriting): Veteran interview-driven manuscript writing under strict blind NDA.
+- [Developmental Editing & Proofreading](https://www.perkinspublisher.com/services/editing): Multi-stage structural editing, line editing, and CMOS 17th Edition proofreading.
+- [Custom Book Cover Design & Typesetting](https://www.perkinspublisher.com/services/cover-design): Bespoke wraparound covers, spine calibration, and print-ready interior layout.
+- [Global Book Distribution](https://www.perkinspublisher.com/services/distribution): Wholesale placement across Ingram Content Group, Waterstones, Barnes & Noble, Dymocks, and 40,000+ retailers.
+- [Amazon KDP Publishing Setup](https://www.perkinspublisher.com/services/kdp): Trim sizing, keyword metadata optimization, and print-on-demand configuration.
+- [Business & Executive Authority Books](https://www.perkinspublisher.com/services/business): B2B thought-leadership publishing for founders, consultants, and executives.
+- [Memoirs & Legacy Publishing](https://www.perkinspublisher.com/services/memoirs): Archival-grade biographies and family histories in foil-stamped hardcover.
+- [Children's Book Production](https://www.perkinspublisher.com/services/children): Custom character design, full-bleed color illustrations, and copyright buyout.
+- [Audiobook Production (Audible / ACX)](https://www.perkinspublisher.com/services/audiobook): Voice casting, studio narration, and mastering meeting Audible and Apple specifications.
+- [Strategic Book Marketing](https://www.perkinspublisher.com/services/marketing): Amazon PPC campaigns, metadata optimization, and bestseller launch promotion.
+
+## Regional Publishing Desks
+
+- [Malta Headquarters](https://www.perkinspublisher.com/locations/malta): Official EU publishing headquarters in Għajnsielem, Gozo.
+- [United Kingdom & London](https://www.perkinspublisher.com/locations/uk-london): Waterstones distribution, British Library legal deposit, and GBP (£) royalties.
+- [France & Francophonie](https://www.perkinspublisher.com/locations/france): Fnac, Amazon.fr, AFNIL ISBN, and BnF dépôt légal in EUR (€).
+- [Greece & Mediterranean](https://www.perkinspublisher.com/locations/greece): Public.gr, Ianos, National Library of Greece (EBE) ISBN, and EUR (€) royalties.
+- [Germany, Austria & Switzerland (DACH)](https://www.perkinspublisher.com/locations/germany-berlin): Thalia, VLB listing, and German print-on-demand.
+- [Ireland & Dublin](https://www.perkinspublisher.com/locations/ireland): Easons, Dubray distribution, and Irish legal deposit.
+- [Switzerland (Zurich & Geneva)](https://www.perkinspublisher.com/locations/switzerland-zurich): Executive hardcover publishing in CHF/EUR.
+- [Australia](https://www.perkinspublisher.com/locations/australia): Dymocks, Thorpe-Bowker ISBNs, NED deposit, and Melbourne/Sydney local printing.
+- [New Zealand](https://www.perkinspublisher.com/locations/new-zealand): Whitcoulls, Paper Plus, and National Library of NZ deposit.
+
+## Optional Agent & Machine-Readable Endpoints
+
+- [MCP Server Card (SEP-1649)](https://www.perkinspublisher.com/.well-known/mcp/server-card.json): Model Context Protocol discovery card for read-only service catalog and quote tools.
+- [XML Sitemap](https://www.perkinspublisher.com/sitemap.xml): Complete list of indexable canonical URLs.
